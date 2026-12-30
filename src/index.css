@@ -1,0 +1,98 @@
+
+@import "tailwindcss";
+
+/* Global Styles */
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+} */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #071426,
+    #102747,
+    #172554
+  );
+
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Snowfall Background Container */
+.snowfall {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 10;
+}
+
+/* Individual Snowflake */
+.snowflake {
+  position: absolute;
+  top: -30px;
+
+  color: #ffffff;
+  opacity: 0.7;
+
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Snowflake Falling Animation */
+@keyframes snowFall {
+
+  0% {
+    transform: translate3d(0, -30px, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate3d(30px, 50vh, 0);
+  }
+
+  100% {
+    transform: translate3d(-30px, 110vh, 0);
+    opacity: 0;
+  }
+
+}
+
+/* Keep Dashboard Content Above Snowflakes */
+.dashboard-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Snowflake Animation Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+
+}
+
+/* Button Styling */
+button {
+  cursor: pointer;
+}
